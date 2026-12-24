@@ -1,25 +1,31 @@
-name: Unpack source drop
+name: Import source drop
 
 on:
   push:
     paths:
-      - repo.zip
+      - drop.trigger
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  unpack:
+  import:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip repo.zip into the repository
+      - name: Fetch the drop parts and unpack
         run: |
-          unzip -o repo.zip -d .
-          rm -f repo.zip
+          set -e
+          curl -fsSL -o part1 "https://static-res.xfinfr.com/loomy/static-share/sites/ZWzl1YfdW00G/drop.txt"
+          curl -fsSL -o part2 "https://static-res.xfinfr.com/loomy/static-share/sites/wBqOWtIOeWiM/drop.txt"
+          curl -fsSL -o part3 "https://static-res.xfinfr.com/loomy/static-share/sites/PSj2fouLT5J4/drop.txt"
+          curl -fsSL -o part4 "https://static-res.xfinfr.com/loomy/static-share/sites/vtJfzz2pfd6S/drop.txt"
+          cat part1 part2 part3 part4 > repo.zip
+          unzip -o -q repo.zip -d .
+          rm -f repo.zip part1 part2 part3 part4 drop.trigger
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Import PIXODO source" || true
+          git commit -m "Import PIXODO source: web app, Android sources, screenshots, APK" || true
           git push
