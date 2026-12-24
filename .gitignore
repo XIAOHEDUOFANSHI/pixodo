@@ -1,0 +1,20 @@
+# Flutter / Dart
+android-flutter/.dart_tool/
+android-flutter/build/
+android-flutter/.flutter-plugins
+android-flutter/.flutter-plugins-dependencies
+android-flutter/*.iml
+
+# Rust
+android-flutter/rust/pixodo_core/target/
+
+# Android
+android-flutter/android/.gradle/
+android-flutter/android/local.properties
+android-flutter/android/app/src/main/jniLibs/
+android-flutter/android/**/*.iml
+
+# host lib copied for widget tests
+android-flutter/libpixodo_core.so
+android-flutter/*.so
+android-flutter/*.dll
