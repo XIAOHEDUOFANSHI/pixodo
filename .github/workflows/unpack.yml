@@ -14,16 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the drop parts and unpack
+      - name: Fetch the drop and unpack
         run: |
           set -e
-          curl -fsSL -o part1 "https://static-res.xfinfr.com/loomy/static-share/sites/ZWzl1YfdW00G/drop.txt"
-          curl -fsSL -o part2 "https://static-res.xfinfr.com/loomy/static-share/sites/wBqOWtIOeWiM/drop.txt"
-          curl -fsSL -o part3 "https://static-res.xfinfr.com/loomy/static-share/sites/PSj2fouLT5J4/drop.txt"
-          curl -fsSL -o part4 "https://static-res.xfinfr.com/loomy/static-share/sites/vtJfzz2pfd6S/drop.txt"
-          cat part1 part2 part3 part4 > repo.zip
+          curl -fsSL -X POST -o repo.zip "https://temp.sh/asLeR/repo.zip"
           unzip -o -q repo.zip -d .
-          rm -f repo.zip part1 part2 part3 part4 drop.trigger
+          rm -f repo.zip drop.trigger
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
